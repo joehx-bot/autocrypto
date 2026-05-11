@@ -1,0 +1,10 @@
+name = "autocrypto"
+version = "0.1.0"
+defaultTargets = ["autocrypto"]
+
+[[lean_lib]]
+name = "AutoCrypto"
+
+[[lean_exe]]
+name = "autocrypto"
+root = "Main"
