@@ -1,0 +1,31 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean toolchain
+        run: |
+          # Install elan
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build
+        run: lake build
+
+      - name: Run tests (KAT)
+        run: |
+          # AES-128 KAT test
+          # Key: 00000000000000000000000000000000 (16 bytes)
+          # plaintext: 00112233445566778899aabbccddeeff
+          # Expected ciphertext: 69c4e0d86a7b0d9f4b5b30b1c3c9a8f1
+          echo "Testing AES-128 KAT..."
+          lake exe autocrypto
